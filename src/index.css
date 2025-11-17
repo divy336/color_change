@@ -1,0 +1,53 @@
+@import "tailwindcss";
+body {
+    background: linear-gradient(135deg, #4A00E0, #8E2DE2);
+}
+
+.moving-heading {
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #1d194b, #11101e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    position: relative;
+    animation: moveLR 8s ease-in-out infinite;
+}
+
+@keyframes moveLR {
+    0% {
+        transform: translateX(0%);
+    }
+    50% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+.color-buttons {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.color-buttons button {
+    flex-shrink: 0;
+}
+
+.shade-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .shade-grid {
+        grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    }
+    .moving-heading {
+        font-size: 2.2rem;
+    }
+}
